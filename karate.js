@@ -6,7 +6,10 @@ karate.config = {};
 karate.jvm = {args:''};
 karate.executable = function () {
 	let prefix = karate.config.dir ? '-Dkarate.config.dir=' + karate.config.dir + ' '  : '';
-	return prefix + 'io.karatelabs:karate-core:' + karate.version + ':all';
+	let parts = karate.version.split('.');
+	// karate moved from the com.intuit.karate groupId to io.karatelabs at 1.5.0
+	let groupId = (Number(parts[0]) < 1 || parts[0] === '1' && Number(parts[1]) < 5) ? 'com.intuit.karate' : 'io.karatelabs';
+	return prefix + groupId + ':karate-core:' + karate.version + ':all';
 };
 karate.exec = function (args) {
 	args = (!args ? '' : args + ' ') + process.argv.slice(2).join(' ');
