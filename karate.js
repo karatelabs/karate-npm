@@ -12,6 +12,9 @@ karate.executable = function () {
 	return prefix + groupId + ':karate-core:' + karate.version + ':all';
 };
 karate.exec = function (args) {
+	if (karate.version === 'LATEST' || karate.version === 'RELEASE') {
+		throw new Error("karate.version = '" + karate.version + "' cannot be resolved: Maven Central has no ':all' fat-jar for Karate after 1.5.2 (from 2.0.0 it ships only as a GitHub release asset), so LATEST and RELEASE always fail. Set karate.version to a specific version, e.g. '1.5.2'.");
+	}
 	args = (!args ? '' : args + ' ') + process.argv.slice(2).join(' ');
 	process.env['KARATE_META'] = 'npm:' + process.env.npm_package_version;
 	jbang.exec(karate.jvm.args + ' ' + karate.executable() + ' ' + args);
