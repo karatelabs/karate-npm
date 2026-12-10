@@ -1,6 +1,7 @@
 const jbang = require('@jbangdev/jbang');
+const DEFAULT_VERSION = '1.5.2';   // last version published with the ':all' classifier
 const karate = {};
-karate.version = 'LATEST';
+karate.version = DEFAULT_VERSION;
 karate.config = {};
 karate.jvm = {args:''};
 karate.executable = function () {

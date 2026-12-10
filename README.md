@@ -46,6 +46,10 @@ As a workaround, please [install JBang manually](https://www.jbang.dev/documenta
 
 ## Setting Karate Version
 
+> **Note:** [karate-cli](https://github.com/karatelabs/karate-cli) is the way forward for new projects — the maintainer recommends it instead of this package, which remains for existing Karate 1.5.x installs.
+
+By default this package uses Karate `1.5.2` — the last version published to Maven Central with the `:all` fat-jar classifier that this package depends on.
+
 To use a specific version of Karate, just set `karate.version` before calling `karate.exec()`:
 
 ```js
@@ -54,6 +58,8 @@ const karate = require('@karatelabs/karate');
 karate.version = '1.5.0';
 karate.exec();
 ```
+
+Note that `LATEST` and `RELEASE` cannot be used: Karate stopped publishing the `:all` classifier after `1.5.2` (from `2.0.0` the standalone jar is only a GitHub release asset), so those values always fail to resolve.
 
 ## CLI Reference
 All Karate capabilities can be invoked by the command-line.
